@@ -17,6 +17,17 @@ export const shelves: { name: string; books: PublishedBook[] }[] = [
     ],
   },
   {
+    name: 'Cinderella',
+    books: [
+      { id: 'cinderella-and-the-forever-friend', title: 'Cinderella and the Forever Friend', about: 'Book 1. Cinderella and her best friend get an invitation to the ball.' },
+      { id: 'cinderella-and-the-patient-stag', title: 'Cinderella and the Patient Stag', about: 'Book 2. Freeing a silver stag takes patience and gentle hands.' },
+      { id: 'cinderella-and-the-true-treasure', title: 'Cinderella and the True Treasure', about: 'Book 3. A clever fox leads a treasure hunt through the forest.' },
+      { id: 'cinderella-and-the-misunderstood-wolf', title: 'Cinderella and the Misunderstood Wolf', about: 'Book 4. The scary wolf turns out to need help.' },
+      { id: 'cinderella-and-the-listening-owl', title: 'Cinderella and the Listening Owl', about: 'Book 5. A wise owl guides the way through fog and starlight.' },
+      { id: 'cinderella-and-the-crows-second-chance', title: 'Cinderella and the Crow’s Second Chance', about: 'Book 6. A mischievous crow is forgiven and gets to try again.' },
+    ],
+  },
+  {
     name: 'The Defender',
     books: [
       { id: 'the-defender-the-beginning', title: 'The Defender: The Beginning', about: 'Book 1. A child becomes a superhero whose power is kindness.' },

@@ -50,6 +50,7 @@ function Project({ id }: { id: string }) {
           )}
         </div>
         <div className="prose">
+          {p.personal && <p className="personal">Personal project, made for myself</p>}
           <p className="lead">{p.summary}</p>
           <ul>{p.points.map((point) => <li key={point}>{point}</li>)}</ul>
           <p className="soft">{p.kind}, {p.year}. Built with {list(p.stack)}.{p.note && ` ${p.note}`}</p>

@@ -7,6 +7,8 @@ export interface FeaturedProject {
   id: string;
   title: string;
   kind: string;
+  /** Built for myself, not for a client or class. */
+  personal?: boolean;
   year: string;
   summary: string;
   points: string[];
@@ -34,6 +36,7 @@ export const featured: FeaturedProject[] = [
     id: 'thistledown-hollow',
     title: 'Thistledown Hollow',
     kind: 'Browser game',
+    personal: true,
     year: '2026',
     summary:
       'A farming and village-life game that runs in the browser. You restore an abandoned farm through four seasons, keep animals, fish, explore the mines and get to know 24 villagers.',
@@ -53,6 +56,7 @@ export const featured: FeaturedProject[] = [
     id: 'bigasan-inventory',
     title: 'Bigasan Inventory',
     kind: 'Web app',
+    personal: true,
     year: '2026',
     summary:
       'Stock tracking for a rice store with two locations. The stall uses a phone, the warehouse uses a computer, and both see the same numbers as they change.',
@@ -72,6 +76,7 @@ export const featured: FeaturedProject[] = [
     id: 'fare-finder',
     title: 'Fare Finder',
     kind: 'Browser extension',
+    personal: true,
     year: '2026',
     summary:
       'Finds the cheapest flights from Clark and Manila, tracks the prices over time, and alerts you to price drops and seat sales.',
@@ -90,6 +95,7 @@ export const featured: FeaturedProject[] = [
     id: 'solar-billing-dashboard',
     title: 'Solar Billing Dashboard',
     kind: 'Browser extension',
+    personal: true,
     year: '2026',
     summary:
       'Adds the numbers a homeowner needs to the Deye solar dashboard: what the next electric bill will be, and how much of it the panels are covering.',

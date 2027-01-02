@@ -36,9 +36,9 @@ export const START: Point = [35, 30];
 
 export const places: Place[] = [
   { id: 'thistledown-hollow', label: 'Thistledown Hollow', sign: [256, 800], door: [16, 48], title: 'Thistledown Hollow', building: 'crop', ground: 'dirt' },
-  { id: 'bigasan-inventory', label: 'Bigasan', sign: [496, 190], door: [31, 16], title: 'Bigasan Inventory', building: 'store', room: 'store', ground: 'grass' },
   { id: 'fare-finder', label: 'Fare Finder', sign: [922, 424], door: [58, 30], title: 'Fare Finder', building: 'stop', ground: 'stone' },
   { id: 'solar-billing-dashboard', label: 'Solar Bill', sign: [808, 205], door: [49, 16], title: 'Solar Billing Dashboard', building: 'solar', room: 'farmhouse', ground: 'meadow' },
+  { id: 'bigasan-inventory', label: 'Bigasan', sign: [496, 190], door: [31, 16], title: 'Bigasan Inventory', building: 'store', room: 'store', ground: 'dirt' },
   { id: 'books', label: 'Picture books', sign: [336, 628], door: [20, 43], title: 'Picture books', building: 'clinic', room: 'lodge', ground: 'wood' },
   { id: 'content-work', label: 'AI studio', sign: [664, 190], door: [41, 16], title: 'AI images and video', building: 'smithy', room: 'archive', ground: 'stone' },
   { id: 'university', label: 'University', sign: [216, 175], door: [13, 15], title: 'University projects', building: 'uni', room: 'carpenter', ground: 'grass' },
