@@ -7,8 +7,8 @@ export const formEndpoint = 'https://formspree.io/f/xeorjpvj';
 
 export const timeline = [
   {
-    period: 'Now',
-    title: 'Picture book art',
+    period: '2025 – now',
+    title: 'AI Image Artist',
     place: 'Magic Story',
     detail: 'Create page and cover art for personalised children’s books with AI image tools.',
   },
@@ -31,7 +31,7 @@ export const timeline = [
     detail: 'Won the university’s cybersecurity competition in October.',
   },
   {
-    period: '2022 – 2024',
+    period: '2021 – 2024',
     title: 'Member, Google Developer Student Clubs',
     place: 'Holy Angel University',
     detail: 'Workshops, hackathons and tech talks.',
