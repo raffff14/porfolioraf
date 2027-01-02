@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "postbuild": "node -e \"const fs=require('fs');fs.copyFileSync('docs/index.html','docs/404.html')\"",
+    "postbuild": "node -e \"const fs=require('fs');for(const f of ['404.html','gallery/index.html'])fs.copyFileSync('docs/index.html','docs/'+f)\"",
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d docs"
