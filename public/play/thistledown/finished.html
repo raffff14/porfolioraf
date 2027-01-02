@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thistledown Hollow: finished farm</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #171220; overflow: hidden; }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<!-- Starts the game on a farm that has everything built. Uses save slot 3, and keeps what the visitor does there. -->
+<script type="module">
+  import { Game, showCrashScreen } from './src/core/Game.js';
+  import { SaveManager } from './src/core/SaveManager.js';
+  import { PlayScene } from './src/scenes/PlayScene.js';
+  import { buildShowcase } from './tools/showcase.js';
+
+  const fail = (e) => (window.__game ? window.__game.crash(e) : showCrashScreen(e, null));
+  addEventListener('error', (e) => fail(e.error || e.message));
+  addEventListener('unhandledrejection', (e) => fail(e.reason));
+  try {
+    const slot = 3;
+    const canvas = document.getElementById('game');
+    const game = new Game(canvas);
+    window.__game = game;
+    let state;
+    try { state = new SaveManager(localStorage).read(slot)?.envelope.state; } catch { /* storage is blocked */ }
+    if (!state) {
+      const farm = buildShowcase({ max: true });
+      state = farm.state;
+      try { new SaveManager(localStorage).write(slot, state, { ...farm.meta, location: 'Finished farm' }); } catch { /* play without saving */ }
+    }
+    game.setScene(new PlayScene(game, { slot, state }));
+    game.start();
+    canvas.focus();
+  } catch (e) { fail(e); }
+</script>
+</body>
+</html>

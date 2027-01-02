@@ -4,6 +4,7 @@ import { asset } from '../asset';
 import { Building } from '../components/Building';
 import { Face } from '../components/Face';
 import { JourneyBar } from '../components/JourneyBar';
+import { Overview } from '../components/Overview';
 import { Room } from '../components/Rooms';
 import { Village } from '../components/Village';
 import { buildings, places } from '../village/places';
@@ -35,6 +36,7 @@ export default function Home() {
       </section>
 
       <div id="projects">
+        <Overview />
         {places.map((p) => (
           <section key={p.id} id={p.id} className={`place on-${p.ground}`}>
             <div className="wrap">

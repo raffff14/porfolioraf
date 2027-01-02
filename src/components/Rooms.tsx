@@ -8,9 +8,11 @@ import { articles, certificates, email, galleryPreview, phones, posters, resume,
 import { featured, school, type ProjectLink } from '../data/projects';
 import { caption } from '../pages/caption';
 import { Bookshelf } from './Bookshelf';
+import { Clip } from './Clip';
 import { ContactForm } from './ContactForm';
 import { FareDemo, FarmDemo, SolarDemo, StockDemo } from './Demos';
 import { Picture } from './Picture';
+import { PlayButtons } from './PlayButtons';
 
 const list = (items: string[]) => new Intl.ListFormat('en').format(items);
 const demos: Record<string, () => JSX.Element> = {
@@ -36,27 +38,33 @@ function ResumeLink() {
 function Project({ id }: { id: string }) {
   const p = featured.find((f) => f.id === id)!;
   const [shown, setShown] = useState(0);
-  const image = p.images[shown];
+  // The clip comes first, then the pictures.
+  const image = p.images[shown - 1];
   const Demo = demos[id];
   return (
     <div className="project">
       <div className="project-main">
         <div className="shots">
-          <Picture key={image.src} src={image.src} alt={image.alt} className={image.height > image.width ? 'tall' : ''} />
-          {p.images.length > 1 && (
-            <div className="thumbs">
-              {p.images.map((img, i) => (
-                <button key={img.src} aria-pressed={i === shown} aria-label={`Show picture ${i + 1}`} onClick={() => setShown(i)}>
-                  <img src={asset(img.src)} alt="" loading="lazy" />
-                </button>
-              ))}
-            </div>
-          )}
+          {image
+            ? <Picture key={image.src} src={image.src} alt={image.alt} className={image.height > image.width ? 'tall' : ''} />
+            : <Clip {...p.clip} />}
+          <div className="thumbs">
+            {[p.clip.poster, ...p.images.map((i) => i.src)].map((src, i) => (
+              <button key={src} aria-pressed={i === shown} aria-label={i ? `Show picture ${i}` : 'Show the clip'} onClick={() => setShown(i)}>
+                <img src={asset(src)} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
         </div>
         <div className="prose">
           {p.personal && <p className="personal">Personal project, made for myself</p>}
           <p className="lead">{p.summary}</p>
-          <ul>{p.points.map((point) => <li key={point}>{point}</li>)}</ul>
+          <PlayButtons project={p} />
+          <dl className="story">
+            <dt>The problem</dt><dd>{p.problem}</dd>
+            <dt>What I built</dt><dd>{p.built}</dd>
+            <dt>The hard part</dt><dd>{p.hard}</dd>
+          </dl>
           <p className="soft">{p.kind}, {p.year}. Built with {list(p.stack)}.{p.note && ` ${p.note}`}</p>
           <Links links={p.links} title={p.title} />
         </div>

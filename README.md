@@ -5,6 +5,9 @@ React, TypeScript and Vite. Live at https://raffff14.github.io/portfolioraf/
 ## Edit it
 
 - `src/data/projects.ts`: every project. A new featured project also needs a place in `src/village/places.ts` and a demo in `src/components/Demos.tsx`.
+- `public/play/thistledown`: a copy of the full game. To update it, copy `index.html`, `src` and `tools/showcase.js` from the game folder again. `finished.html` starts on a finished farm.
+- `public/play/bigasan`: a demo copy of Bigasan. `demo.js` stands in for the database with sample rice, so it never connects to the real store.
+- `public/video/clips`: the short clip for each project.
 - `src/data/profile.ts`: experience, education, skills, certificates and contact details.
 - `resume/resume.html`: the resume. After editing, print it from a browser as a PDF and save it as `public/Rafhael-Malabanan-Resume.pdf`.
 - `src/data/books.ts`: the bookshelf. Each book needs a cover in `public/img/covers`.

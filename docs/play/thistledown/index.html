@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thistledown Hollow</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #171220; overflow: hidden; }
+  canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; outline: none; }
+  #boot-error { position: fixed; inset: 0; display: none; padding: 24px; color: #f3e4c4; font: 14px monospace; white-space: pre-wrap; background: #171220; }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="0"></canvas>
+<div id="boot-error"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
