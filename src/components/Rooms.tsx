@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { Play, Shuffle } from 'lucide-react';
+import { Download, Play, Shuffle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { asset } from '../asset';
 import { shelves } from '../data/books';
 import { galleryImages } from '../data/gallery';
-import { articles, certificates, email, galleryPreview, phones, posters, skills, timeline } from '../data/profile';
+import { articles, certificates, email, galleryPreview, phones, posters, resume, skills, timeline } from '../data/profile';
 import { featured, school, type ProjectLink } from '../data/projects';
 import { caption } from '../pages/caption';
 import { Bookshelf } from './Bookshelf';
@@ -27,6 +27,10 @@ function Links({ links, title }: { links: ProjectLink[]; title: string }) {
       {links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noreferrer" aria-label={`${l.label}: ${title}`}>{l.label}</a>)}
     </p>
   );
+}
+
+function ResumeLink() {
+  return <p className="actions"><a className="wood" href={asset(resume)} download><Download size={18} /> Download resume</a></p>;
 }
 
 function Project({ id }: { id: string }) {
@@ -153,6 +157,7 @@ function Experience() {
   return (
     <div className="about">
       <div>
+        <ResumeLink />
         <ol className="timeline">
           {timeline.map((t) => (
             <li key={t.title}>
@@ -189,6 +194,7 @@ function Contact() {
         <p className="lead">Need pictures, videos, a website or a game? Send me a message, or reach me directly.</p>
         <p><a href={`mailto:${email}`}>{email}</a></p>
         {phones.map((p) => <p key={p}><a href={`tel:${p.replace(/\s/g, '')}`}>{p}</a></p>)}
+        <ResumeLink />
       </div>
       <ContactForm />
     </div>

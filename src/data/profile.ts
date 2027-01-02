@@ -2,6 +2,7 @@ export const email = 'rafhaelmalabanan1@gmail.com';
 export const github = 'https://github.com/raffff14';
 export const linkedin = 'https://www.linkedin.com/in/rafhael-malabanan-780305307';
 export const phones = ['+63 991 711 3982', '+63 962 671 4832'];
+export const resume = 'Rafhael-Malabanan-Resume.pdf';
 export const formEndpoint = 'https://formspree.io/f/xeorjpvj';
 
 export const timeline = [
@@ -22,6 +23,12 @@ export const timeline = [
     title: 'BS Computer Science',
     place: 'Holy Angel University',
     detail: "Five-time Dean's Lister.",
+  },
+  {
+    period: '2023',
+    title: 'Champion, HAU Capture The Flag Hackathon',
+    place: 'Holy Angel University',
+    detail: 'Won the university’s cybersecurity competition in October.',
   },
   {
     period: '2022 – 2024',
